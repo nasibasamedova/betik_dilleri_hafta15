@@ -1,0 +1,36 @@
+#!/bin/bash
+
+echo "Birinci sayıyı gir:"
+read sayi1
+
+echo "İkinci sayıyı gir:"
+read sayi2
+
+echo "İşlem seç (+, -, *, /):"
+read islem
+
+case $islem in
+    +)
+        sonuc=$(echo "$sayi1 + $sayi2" | bc)
+        echo "Sonuç: $sonuc"
+        ;;
+    -)
+        sonuc=$(echo "$sayi1 - $sayi2" | bc)
+        echo "Sonuç: $sonuc"
+        ;;
+    \*)
+        sonuc=$(echo "$sayi1 * $sayi2" | bc)
+        echo "Sonuç: $sonuc"
+        ;;
+    /)
+        if [ "$sayi2" != "0" ]; then
+            sonuc=$(echo "scale=2; $sayi1 / $sayi2" | bc)
+            echo "Sonuç: $sonuc"
+        else
+            echo "Sıfıra bölme hatası!"
+        fi
+        ;;
+    *)
+        echo "Geçersiz işlem!"
+        ;;
+esac
